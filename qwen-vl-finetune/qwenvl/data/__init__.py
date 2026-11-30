@@ -1,3 +1,4 @@
+import os
 import re
 
 # Define placeholders for dataset paths
@@ -51,6 +52,14 @@ def data_list(dataset_names):
             config = data_dict[dataset_name].copy()
             config["sampling_rate"] = sampling_rate
             config_list.append(config)
+        elif os.path.isfile(dataset_name):
+            config_list.append(
+                {
+                    "annotation_path": dataset_name,
+                    "data_path": "",
+                    "sampling_rate": sampling_rate,
+                }
+            )
         else:
             raise ValueError(f"do not find {dataset_name}")
     return config_list
