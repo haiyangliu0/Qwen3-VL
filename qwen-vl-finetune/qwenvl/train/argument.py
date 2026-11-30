@@ -42,4 +42,5 @@ class TrainingArguments(transformers.TrainingArguments):
     lora_enable: bool = field(default=False)
     lora_r: int = field(default=64)
     lora_alpha: int = field(default=128)
-    lora_dropout: float = field(default=0.0)
+    lora_dropout: float = field(default=0.05)
+    lora_target_modules: str = field(default="q_proj,k_proj,v_proj,o_proj")
